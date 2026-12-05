@@ -19,6 +19,10 @@ public class DomainReleaseCheck {
     var ontology = manager.loadOntologyFromOntologyDocument(release.toFile());
     var f = manager.getOWLDataFactory();
     String ns = "http://integratedmodelling.org/odo#";
+    check(!ontology.containsObjectPropertyInSignature(IRI.create(ns + "inherits")),
+        "retired predicate inheritance property");
+    check(ontology.containsObjectPropertyInSignature(IRI.create(ns + "impliesPredicate")),
+        "predicate implication property");
     for (var name : List.of("changedFrom", "changedTo")) {
       var property = f.getOWLObjectProperty(IRI.create(ns + name));
       check(ontology.containsObjectPropertyInSignature(property.getIRI()), "missing " + name);
